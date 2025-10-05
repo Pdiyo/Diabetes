@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Tools - Diabetes Prediction System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #28a745;
+            --light-bg: #f8f9fa;
+            --dark-text: #212529;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        .hero-image {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .feature-card {
+            transition: transform 0.3s ease;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .nav-pills .nav-link.active {
+            background-color: var(--secondary-color);
+        }
+        
+        .health-meter {
+            height: 10px;
+            border-radius: 5px;
+            width: 100%;
+        }
+        
+        #bmi-form, #bp-form, #glucose-form {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .risk-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .risk-level {
+            font-size: 0.85rem;
+        }
+
+        /* Additional styles for full-page tools */
+        .tool-section {
+            padding: 60px 0;
+            background-color: #f8f9fa;
+        }
+        .tool-section:nth-child(even) {
+            background-color: white;
+        }
+        .tool-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-primary text-white text-center py-4">
+        <div class="container">
+            <h1 class="display-4">Diabetes Prediction System</h1>
+            <p class="lead">Assess your risk with our predictive tools</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-heartbeat me-2"></i>DPS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#home"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="tools.html"><i class="fas fa-tools me-1"></i> Health Tools</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#prediction"><i class="fas fa-chart-line me-1"></i> Prediction</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#about"><i class="fas fa-info-circle me-1"></i> About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact"><i class="fas fa-envelope me-1"></i> Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- BMI Calculator Section -->
+    <section id="bmi-tool" class="tool-section">
+        <div class="container">
+            <div class="tool-header">
+                <i class="fas fa-weight fa-3x mb-3 text-primary"></i>
+                <h2>BMI Calculator</h2>
+                <p class="lead">Calculate your Body Mass Index to see if you're at a healthy weight.</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <form id="bmi-form">
+                        <div class="mb-3">
+                            <label for="height" class="form-label">Height (cm)</label>
+                            <input type="number" class="form-control" id="height" placeholder="e.g. 175">
+                        </div>
+                        <div class="mb-3">
+                            <label for="weight" class="form-label">Weight (kg)</label>
+                            <input type="number" class="form-control" id="weight" placeholder="e.g. 70">
+                        </div>
+                        <button type="button" class="btn btn-primary" id="calculate-bmi">Calculate BMI</button>
+                    </form>
+                    <div id="bmi-result" class="mt-3">
+                        <h5>Your BMI: <span id="bmi-value">--</span></h5>
+                        <p id="bmi-category" class="fw-bold">Category: --</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h5>BMI Categories:</h5>
+                    <div class="health-meter mb-1" style="background: linear-gradient(to right, #28a745, #ffc107, #dc3545);"></div>
+                    <div class="risk-indicator">
+                        <span class="risk-level">Underweight (<18.5)</span>
+                        <span class="risk-level">Normal (18.5-24.9)</span>
+                        <span class="risk-level">Overweight (25-29.9)</span>
+                        <span class="risk-level">Obese (≥30)</span>
+                    </div>
+                    <div class="mt-4">
+                        <h6>Health Implications:</h6>
+                        <ul>
+                            <li>BMI ≥25 increases diabetes risk</li>
+                            <li>BMI ≥30 significantly increases risk</li>
+                            <li>Even modest weight loss (5-10%) can improve health</li>
+                        </ul>
+                    </div>
+                    <img src="https://www.pnbmetlife.com/content/dam/pnb-metlife/images/icons/bmi-calculator/meter.png" alt="BMI chart showing different weight categories" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blood Pressure Section -->
+    <section id="bp-tool" class="tool-section">
+        <div class="container">
+            <div class="tool-header">
+                <i class="fas fa-tint fa-3x mb-3 text-danger"></i>
+                <h2>Blood Pressure Guide</h2>
+                <p class="lead">Understand what your blood pressure numbers mean for your health.</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <form id="bp-form">
+                        <div class="mb-3">
+                            <label for="systolic" class="form-label">Systolic (top number)</label>
+                            <input type="number" class="form-control" id="systolic" placeholder="e.g. 120">
+                        </div>
+                        <div class="mb-3">
+                            <label for="diastolic" class="form-label">Diastolic (bottom number)</label>
+                            <input type="number" class="form-control" id="diastolic" placeholder="e.g. 80">
+                        </div>
+                        <button type="button" class="btn btn-danger" id="check-bp">Check BP</button>
+                    </form>
+                    <div id="bp-result" class="mt-3">
+                        <h5>Your BP: <span id="bp-value">--/--</span></h5>
+                        <p id="bp-category" class="fw-bold">Category: --</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h5>Blood Pressure Categories:</h5>
+                    <table class="table">
+                        <thead class="table-danger">
+                            <tr>
+                                <th>Category</th>
+                                <th>Systolic</th>
+                                <th>Diastolic</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-success">
+                                <td>Normal</td>
+                                <td><120</td>
+                                <td><80</td>
+                            </tr>
+                            <tr class="table-warning">
+                                <td>Elevated</td>
+                                <td>120-129</td>
+                                <td><80</td>
+                            </tr>
+                            <tr class="table-warning">
+                                <td>Stage 1</td>
+                                <td>130-139</td>
+                                <td>80-89</td>
+                            </tr>
+                            <tr class="table-danger">
+                                <td>Stage 2</td>
+                                <td>≥140</td>
+                                <td>≥90</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-muted">* Based on American Heart Association guidelines</p>
+                    <img src="https://www.bloodpressureuk.org/media/bpuk/images/bp-chart-500x655.gif" alt="Illustration showing proper blood pressure measurement technique" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Glucose Level Section -->
+    <section id="glucose-tool" class="tool-section">
+        <div class="container">
+            <div class="tool-header">
+                <i class="fas fa-vial fa-3x mb-3 text-success"></i>
+                <h2>Glucose Level Guide</h2>
+                <p class="lead">Understand normal and diabetic glucose level ranges.</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <form id="glucose-form">
+                        <div class="mb-3">
+                            <label for="glucose-level" class="form-label">Glucose Level (mg/dL)</label>
+                            <input type="number" class="form-control" id="glucose-level" placeholder="e.g. 100">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Test Type</label>
+                            <select class="form-select" id="glucose-test-type">
+                                <option value="fasting">Fasting</option>
+                                <option value="random">Random</option>
+                                <option value="postprandial">Postprandial (after meal)</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-success" id="check-glucose">Check Glucose</button>
+                    </form>
+                    <div id="glucose-result" class="mt-3">
+                        <h5>Your Glucose: <span id="glucose-value">--</span> mg/dL</h5>
+                        <p id="glucose-category" class="fw-bold">Category: --</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h5>Glucose Level Categories (mg/dL):</h5>
+                    <table class="table">
+                        <thead class="table-success">
+                            <tr>
+                                <th>Category</th>
+                                <th>Fasting</th>
+                                <th>Random</th>
+                                <th>Postprandial</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-success">
+                                <td>Normal</td>
+                                <td><100</td>
+                                <td><140</td>
+                                <td><140</td>
+                            </tr>
+                            <tr class="table-warning">
+                                <td>Prediabetes</td>
+                                <td>100-125</td>
+                                <td>-</td>
+                                <td>140-199</td>
+                            </tr>
+                            <tr class="table-danger">
+                                <td>Diabetes</td>
+                                <td>≥126</td>
+                                <td>≥200</td>
+                                <td>≥200</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="alert alert-info mt-3">
+                        <h6><i class="fas fa-info-circle me-2"></i>Important:</h6>
+                        <p>A single high glucose reading doesn't necessarily mean you have diabetes. Consult your doctor for diagnosis.</p>
+                    </div>
+                    <img src="https://www.shutterstock.com/image-vector/blood-glucose-meter-isolated-concept-600nw-2466152465.jpg" alt="Illustration of glucose monitoring devices" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5>Diabetes Prediction System</h5>
+                    <p>Providing accessible diabetes risk assessment tools.</p>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html#home" class="text-white">Home</a></li>
+                        <li><a href="tools.html" class="text-white">Health Tools</a></li>
+                        <li><a href="index.html#prediction" class="text-white">Risk Assessment</a></li>
+                        <li><a href="index.html#about" class="text-white">About</a></li>
+                        <li><a href="index.html#contact" class="text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Disclaimer</h5>
+                    <p class="small">This tool is for educational purposes only and not a substitute for professional medical advice.</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2023 Diabetes Prediction System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // BMI Calculator
+        
